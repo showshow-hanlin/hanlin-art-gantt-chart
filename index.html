@@ -323,7 +323,16 @@
             <p class="text-[11px] text-muted mt-1">儲存後將依開頭序號（如 1-2、1-10）自動數值排序；無序號者排於階段最後。</p>
           </div>
         </div>
-
+<div>
+  <label class="block text-sm font-medium text-slate-700 mb-1">標籤與進度條顏色</label>
+  <select id="editColor" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+    <option value="#1E3A5F">深藍／紫（前期方向／架構）</option>
+    <option value="#D97706">橘色（三步驟核對把關）</option>
+    <option value="#059669">綠色（前期五大基礎單元）</option>
+    <option value="#0284C7">藍色（階段二｜中期實務）</option>
+    <option value="#64748B">灰色（階段三｜117年後續）</option>
+  </select>
+</div>
         <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2">
           <div class="min-w-0">
             <span class="text-xs font-bold text-ink">順序微調</span>
@@ -1608,6 +1617,7 @@
       editingTaskId = taskId;
 
       document.getElementById('editBadge').value = task.badge || '';
+      document.getElementById('editColor').value = task.color || '#1E3A5F';
       document.getElementById('editTitle').value = task.title || '';
       document.getElementById('editDesc').value = task.desc || '';
       document.getElementById('editAssignee').value = task.assignee || '';
@@ -1717,6 +1727,7 @@
       if (!task) return;
 
       const newBadge = document.getElementById('editBadge').value.trim();
+      const newColor = document.getElementById('editColor').value;
       const newTitle = document.getElementById('editTitle').value.trim();
       const newDesc = document.getElementById('editDesc').value.trim();
       const newAssignee = document.getElementById('editAssignee').value;
@@ -1739,6 +1750,7 @@
         return;
       }
 
+      task.color = newColor;
       task.badge = newBadge || task.badge;
       task.title = newTitle;
       task.desc = newDesc;
