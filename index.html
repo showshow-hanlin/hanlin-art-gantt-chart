@@ -1297,30 +1297,7 @@
       } catch (e) {}
     }
 
-    function persistTasks() {
-      try {
-        const groups = {};
-        tasks.filter((t) => t.isGroup).forEach((g) => {
-          groups[g.id] = g.title;
-        });
-        const workItems = tasks.filter((t) => !t.isGroup).map((t) => ({
-          id: t.id,
-          phase: t.phase,
-          tags: t.tags,
-          badge: t.badge,
-          color: t.color,
-          title: t.title,
-          assignee: t.assignee,
-          owner: t.owner,
-          start: t.start,
-          end: t.end,
-          status: t.status,
-          progress: Number(t.progress || 0),
-          desc: t.desc
-        }));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ groups, workItems }));
-      } catch (e) {}
-    }
+
 
     // ==================== 4. 篩選器與統計指標更新 ====================
     function setCategoryFilter(cat) {
